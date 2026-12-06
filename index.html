@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computational Complexity | Teori Bahasa & Automata</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-clip">
+
+    <!-- Reading Progress Bar -->
+    <div id="reading-progress-container" class="fixed top-0 left-0 w-full h-1 z-50 bg-slate-900/80">
+        <div id="reading-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-emerald-400 to-indigo-400 w-0 transition-all duration-100"></div>
+    </div>
+
+    <!-- Sticky Top Navigation Bar -->
+    <header class="sticky top-1 z-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-2">
+        <nav class="glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-lg shadow-black/20">
+            <!-- Brand -->
+            <a href="#beranda" class="flex items-center gap-2.5 group shrink-0">
+                <div class="leading-tight">
+                    <span class="block text-sm font-bold text-white tracking-tight">Marfin Jonathan</span>
+                    <span class="block text-[11px] font-mono text-cyan-400">Complexity Theory</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div id="desktop-nav" class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium text-slate-300">
+                <a href="#beranda" data-section="beranda" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">Beranda</a>
+                <a href="#video-presentasi" data-section="video-presentasi" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">Video</a>
+                <a href="#apa-itu" data-section="apa-itu" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">Apa Itu?</a>
+                <a href="#pengukuran" data-section="pengukuran" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">Pengukuran</a>
+                <a href="#hubungan-flta" data-section="hubungan-flta" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">Hubungan FLTA</a>
+                <a href="#simulasi" data-section="simulasi" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-emerald-400 hover:bg-slate-800/60 transition-colors">Simulasi</a>
+                <a href="#kelas-masalah" data-section="kelas-masalah" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-indigo-400 hover:bg-slate-800/60 transition-colors">Kelas P/NP</a>
+                <a href="#kuis" data-section="kuis" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg border border-transparent hover:text-cyan-400 hover:bg-slate-800/60 transition-colors">Kuis</a>
+            </div>
+
+            <!-- Mobile & Tablet Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Buka Menu" aria-expanded="false" class="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile & Tablet Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-2 glass-card rounded-2xl p-3 shadow-xl">
+            <div class="flex flex-col space-y-1 text-sm font-medium text-slate-300">
+                <a href="#beranda" data-section="beranda" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-cyan-400 transition-colors">Beranda</a>
+                <a href="#video-presentasi" data-section="video-presentasi" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-cyan-400 transition-colors">Video Presentasi</a>
+                <a href="#apa-itu" data-section="apa-itu" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-cyan-400 transition-colors">Apa Itu?</a>
+                <a href="#pengukuran" data-section="pengukuran" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-cyan-400 transition-colors">Pengukuran (Big-O)</a>
+                <a href="#hubungan-flta" data-section="hubungan-flta" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-cyan-400 transition-colors">Hubungan FLTA</a>
+                <a href="#simulasi" data-section="simulasi" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-emerald-400 transition-colors">Simulasi Turing Machine</a>
+                <a href="#kelas-masalah" data-section="kelas-masalah" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-indigo-400 transition-colors">Kelas P, NP, NP-Complete</a>
+                <a href="#kuis" data-section="kuis" class="mobile-link px-3 py-2.5 rounded-xl border border-transparent hover:bg-slate-800/80 hover:text-cyan-400 transition-colors">Kuis Interaktif</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+        <!-- HERO SECTION                                                          -->
+        <section id="beranda" class="pt-14 pb-16 md:pt-20 md:pb-24 scroll-mt-24">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-mono font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Teori Bahasa &amp; Automata
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                    Computational <span class="bg-gradient-to-r from-cyan-400 via-emerald-400 to-indigo-400 bg-clip-text text-transparent">Complexity</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg md:text-xl text-slate-300 leading-relaxed mb-10">
+                    Menjembatani batas <strong class="text-white">Computability</strong> (<em class="text-cyan-300">"Apakah masalah ini bisa diselesaikan oleh komputer?"</em>) menuju <strong class="text-white">Complexity Theory</strong> (<em class="text-emerald-300">"Seberapa efisien sumber daya waktu dan ruang yang dibutuhkan untuk menyelesaikannya?"</em>).
+                </p>
+
+                <!-- 4 Core Assignment Quick Jump Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left mt-10">
+                    <a href="#apa-itu" class="glass-card glass-card-hover rounded-2xl p-5 block group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">01</span>
+                            <span class="text-slate-500 group-hover:text-cyan-400 transition-colors">→</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-1">What is it?</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Definisi kompleksitas, Tractable vs Intractable, &amp; studi kasus nyata.</p>
+                    </a>
+
+                    <a href="#pengukuran" class="glass-card glass-card-hover rounded-2xl p-5 block group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">02</span>
+                            <span class="text-slate-500 group-hover:text-emerald-400 transition-colors">→</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-1">How to measure it?</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Time &amp; Space Complexity, Notasi Big-O, &amp; Visualizer interaktif.</p>
+                    </a>
+
+                    <a href="#hubungan-flta" class="glass-card glass-card-hover rounded-2xl p-5 block group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">03</span>
+                            <span class="text-slate-500 group-hover:text-indigo-400 transition-colors">→</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-1">Relation to FLTA</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Hierarki Chomsky, FSA, PDA, LBA, hingga Simulator Turing Machine.</p>
+                    </a>
+
+                    <a href="#kelas-masalah" class="glass-card glass-card-hover rounded-2xl p-5 block group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/20">04</span>
+                            <span class="text-slate-500 group-hover:text-purple-400 transition-colors">→</span>
+                        </div>
+                        <h3 class="font-bold text-white text-base mb-1">P, NP, NP-Hard &amp; NPC</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">Diagram Venn dinamis, Cook-Levin, &amp; tantangan Finding vs Verifying.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO PRESENTASI                                                      -->
+        <section id="video-presentasi" class="py-10 scroll-mt-24">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl shadow-cyan-950/20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">Video Penjelasan</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Video Presentasi Computational Complexity</h2>
+                    </div>
+                    <span id="video-duration-badge" class="font-mono text-xs px-3 py-1 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300 whitespace-nowrap self-start sm:self-auto">
+                        MP4 • Video Presentasi
+                    </span>
+                </div>
+
+                <!-- Container 16:9 Responsif dengan Thumbnail & Tombol Play Overlay -->
+                <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 group">
+                    <video
+                        id="presentasi-video"
+                        controls
+                        preload="metadata"
+                        playsinline
+                        poster="thumbnail-video.svg"
+                        class="w-full h-full object-contain bg-slate-950"
+                    >
+                        <source src="VIdeo-Presentasi.mp4" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video HTML5.
+                        <a href="VIdeo-Presentasi.mp4" class="text-cyan-400 underline">Unduh video presentasi di sini</a>.
+                    </video>
+
+                    <div id="video-play-overlay" class="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/20 transition-opacity duration-300">
+                        <button
+                            id="video-play-btn"
+                            type="button"
+                            aria-label="Putar Video Presentasi"
+                            class="pointer-events-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cyan-500/90 hover:bg-cyan-400 text-slate-950 flex items-center justify-center shadow-2xl shadow-cyan-500/40 ring-4 ring-cyan-400/25 transition-transform duration-200 hover:scale-110 focus:outline-none focus-visible:ring-white"
+                        >
+                            <svg class="w-7 h-7 sm:w-9 sm:h-9 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8 5.14v14l11-7-11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-400 mt-4 leading-relaxed">
+                    Video penjelasan mengenai konsep <strong class="text-slate-200">Computational Complexity</strong>, pengukuran Big-O, keterkaitannya dengan <strong class="text-slate-200">Teori Bahasa &amp; Automata (FLTA)</strong>, serta pembahasan kelas masalah P, NP, NP-Complete, dan NP-Hard.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- SECTION 1: APA ITU COMPUTATIONAL COMPLEXITY?                          -->
+
+        <section id="apa-itu" class="py-14 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1 rounded-lg">Bagian 01</span>
+                <div class="h-px flex-1 bg-slate-800"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Apa Itu Computational Complexity?</h2>
+            <p class="text-slate-300 max-w-3xl text-base sm:text-lg mb-8 leading-relaxed">
+                Dalam Ilmu Komputer Teoritis, mengetahui bahwa suatu masalah <em>bisa</em> diselesaikan oleh algoritma (<strong>Decidable</strong>) belum cukup di dunia nyata. <strong>Computational Complexity Theory</strong> mengklasifikasikan masalah komputasi berdasarkan tingkat kesulitan inherennya—yaitu seberapa banyak sumber daya (waktu dan memori) yang dibutuhkan seiring membesarnya ukuran input.
+            </p>
+
+            <!-- Computability vs Complexity Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-l-indigo-400">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 flex items-center justify-center text-indigo-300 font-mono font-bold">?</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Computability / Decidability</h3>
+                            <p class="text-xs font-mono text-indigo-300">"Apakah masalah ini BISA diselesaikan?"</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                        Memisahkan masalah yang dapat diputuskan oleh Turing Machine (<strong>Decidable</strong>) dari masalah yang secara matematis mustahil diselesaikan oleh algoritma mana pun (<strong>Undecidable</strong>), seperti <em>Halting Problem</em>.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Turing Machine</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Halting Problem</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Rice's Theorem</span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-l-cyan-400">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center text-cyan-300 font-mono font-bold">⚡</div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Complexity Theory</h3>
+                            <p class="text-xs font-mono text-cyan-300">"Seberapa EFISIEN masalah ini diselesaikan?"</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                        Berfokus pada masalah yang <em>Decidable</em>, lalu membedakan antara masalah <strong class="text-emerald-300">Tractable</strong> (dapat diselesaikan secara praktis dalam waktu polinomial) dan <strong class="text-rose-300">Intractable</strong> (membutuhkan waktu eksponensial sehingga mustahil dijalankan untuk input besar).
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">Tractable (P)</span>
+                        <span class="px-2.5 py-1 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/20">Intractable (EXPTIME)</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300">Big-O Analysis</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Anchor Card: Cloudflare 2019 Outage -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7 border border-amber-500/30 bg-gradient-to-br from-slate-900/90 to-amber-950/20">
+                <div class="flex flex-col md:flex-row gap-6 items-start">
+                    <div class="shrink-0 w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl">
+                        ⚠️
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-semibold">Studi Kasus Nyata • Juli 2019</span>
+                            <span class="text-xs font-mono text-slate-400">Mengapa Teori Kompleksitas Penting di Dunia Industri?</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Insiden Cloudflare Global Outage (27 Menit) Akibat Regex Backtracking</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Pada Juli 2019, satu aturan <em>Regular Expression</em> (Regex) yang ditulis kurang tepat pada Web Application Firewall (WAF) Cloudflare memicu fenomena <strong>Catastrophic Backtracking</strong>. Kompleksitas pencocokan teks melonjak dari linear menjadi eksponensial, membuat penggunaan CPU di seluruh server global Cloudflare mencapai <strong>100%</strong> dan melumpuhkan sebagian besar internet selama ~27 menit.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                                <span class="font-mono font-bold text-rose-300 block mb-1">❌ Backtracking Regex Engine</span>
+                                <span class="text-slate-300">Mencoba ulang banyak jalur pencocokan → Kompleksitas terburuk bisa mencapai <code class="font-mono text-rose-200">O(2ⁿ)</code> (ReDoS).</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                                <span class="font-mono font-bold text-emerald-300 block mb-1">✓ Automata-Based Engine (Google RE2 / Rust)</span>
+                                <span class="text-slate-300">Mengompilasi regex langsung ke <strong>DFA / Finite Automaton</strong> → Menjamin waktu linear <code class="font-mono text-emerald-200">O(n)</code> tanpa backtracking.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: BAGAIMANA CARA MENGUKURNYA? + BIG-O VISUALIZER             -->
+
+        <section id="pengukuran" class="py-14 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-lg">Bagian 02</span>
+                <div class="h-px flex-1 bg-slate-800"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Bagaimana Cara Mengukurnya?</h2>
+            <p class="text-slate-300 max-w-3xl text-base sm:text-lg mb-8 leading-relaxed">
+                Kita tidak mengukur kompleksitas menggunakan detik pada laptop tertentu (karena spesifikasi hardware selalu berubah). Sebagai gantinya, kita mengukur pertumbuhan sumber daya secara asimtotik terhadap panjang input <code class="font-mono text-cyan-300 bg-slate-800 px-1.5 py-0.5 rounded">n</code> menggunakan model standar <strong>Turing Machine</strong> dan <strong>Notasi Big-O</strong>.
+            </p>
+
+            <!-- Time vs Space Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="text-cyan-400">⏱️</span> Time Complexity
+                        </h3>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300">T(n) = O(f(n))</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                        Mengukur <strong>jumlah langkah komputasi (transisi state)</strong> yang dilakukan oleh Turing Machine dari awal hingga berhenti (<em>halt</em>) untuk memproses string input sepanjang <code class="font-mono text-cyan-300">n</code>.
+                    </p>
+                    <p class="text-xs text-slate-400 font-mono bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                        Contoh: Binary Search = O(log n) | DFA Scan = O(n) | Bubble Sort = O(n²) | Brute-force SAT = O(2ⁿ)
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span class="text-emerald-400">💾</span> Space Complexity
+                        </h3>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300">S(n) = O(g(n))</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                        Mengukur <strong>jumlah sel tape (memori)</strong> yang dikunjungi atau digunakan oleh kepala baca/tulis (<em>Read/Write Head</em>) Turing Machine selama eksekusi input sepanjang <code class="font-mono text-emerald-300">n</code>.
+                    </p>
+                    <p class="text-xs text-slate-400 font-mono bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                        Contoh: FSA = O(1) memori | Linear Bounded Automaton (LBA) = O(n) ruang tape | PSPACE = O(nᵏ)
+                    </p>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE TOOL 1: BIG-O COMPLEXITY & RUNTIME VISUALIZER -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl shadow-cyan-950/20">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold">Alat Interaktif 01</span>
+                        <h3 class="text-2xl font-bold text-white mt-0.5">Big-O Complexity &amp; Runtime Visualizer</h3>
+                        <p class="text-sm text-slate-400 mt-1">Geser slider ukuran input <code class="font-mono text-cyan-300">n</code> untuk melihat ledakan eksponensial <code class="font-mono text-rose-400">O(2ⁿ)</code> dibanding kelas polinomial.</p>
+                    </div>
+
+                    <!-- Slider Control -->
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 w-full lg:w-auto lg:min-w-[280px]">
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="bigo-slider" class="text-xs font-mono text-slate-300">Ukuran Input (n):</label>
+                            <span id="bigo-n-display" class="text-xl font-mono font-bold text-cyan-400">n = 12</span>
+                        </div>
+                        <input id="bigo-slider" type="range" min="2" max="45" value="12" class="w-full">
+                        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                            <span>2</span>
+                            <span>15</span>
+                            <span>30</span>
+                            <span>45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart + Live Readouts Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Canvas Chart -->
+                    <div class="lg:col-span-7 bg-slate-950/70 rounded-2xl p-4 border border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono">
+                            <span class="text-slate-400">Pertumbuhan Operasi terhadap n (Skala Dinamis)</span>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>O(1)</span>
+                                <span class="flex items-center gap-1.5 text-teal-300"><span class="w-2.5 h-2.5 rounded-full bg-teal-300"></span>O(log n)</span>
+                                <span class="flex items-center gap-1.5 text-cyan-400"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>O(n)</span>
+                                <span class="flex items-center gap-1.5 text-indigo-400"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>O(n log n)</span>
+                                <span class="flex items-center gap-1.5 text-amber-400"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>O(n²)</span>
+                                <span class="flex items-center gap-1.5 text-rose-500"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>O(2ⁿ)</span>
+                            </div>
+                        </div>
+                        <div class="relative w-full h-72 sm:h-80">
+                            <canvas id="bigo-canvas" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Live Readout Cards -->
+                    <div class="lg:col-span-5 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
+                            <span>Asumsi CPU: 10⁹ operasi / detik (1 GHz)</span>
+                        </div>
+                        <div id="bigo-readouts" class="space-y-2.5">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: HUBUNGAN DENGAN FLTA + MINI TURING MACHINE SIMULATOR       -->
+
+        <section id="hubungan-flta" class="py-14 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/25 px-3 py-1 rounded-lg">Bagian 03</span>
+                <div class="h-px flex-1 bg-slate-800"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Hubungan dengan Teori Bahasa &amp; Automata</h2>
+            <p class="text-slate-300 max-w-3xl text-base sm:text-lg mb-8 leading-relaxed">
+                Dalam <strong>Formal Language and Automata (FLTA)</strong>, setiap tingkatan pada <strong>Hierarki Chomsky</strong> memiliki model mesin automata dan kapasitas memori yang berbeda. Semakin kuat mesinnya, semakin ekspresif bahasa yang dikenali—namun semakin tinggi pula biaya kompleksitas komputasinya.
+            </p>
+
+            <!-- Interactive Chomsky Hierarchy Tabs -->
+            <div class="glass-card rounded-3xl p-5 sm:p-7 mb-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="chomsky-tabs">
+                    <button data-type="type3" class="chomsky-tab text-left p-3 sm:p-4 rounded-2xl border transition-all bg-cyan-500/15 border-cyan-400 text-white">
+                        <span class="font-mono text-xs text-cyan-300 block mb-1">Type 3 • Regular</span>
+                        <span class="font-bold text-sm sm:text-base block">Finite Automaton</span>
+                        <span class="text-xs text-slate-400 font-mono">FSA (DFA / NFA)</span>
+                    </button>
+                    <button data-type="type2" class="chomsky-tab text-left p-3 sm:p-4 rounded-2xl border transition-all bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600">
+                        <span class="font-mono text-xs text-emerald-300 block mb-1">Type 2 • Context-Free</span>
+                        <span class="font-bold text-sm sm:text-base block">Pushdown Automaton</span>
+                        <span class="text-xs text-slate-400 font-mono">PDA (+ 1 Stack)</span>
+                    </button>
+                    <button data-type="type1" class="chomsky-tab text-left p-3 sm:p-4 rounded-2xl border transition-all bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600">
+                        <span class="font-mono text-xs text-amber-300 block mb-1">Type 1 • Context-Sensitive</span>
+                        <span class="font-bold text-sm sm:text-base block">Linear Bounded</span>
+                        <span class="text-xs text-slate-400 font-mono">LBA (Space O(n))</span>
+                    </button>
+                    <button data-type="type0" class="chomsky-tab text-left p-3 sm:p-4 rounded-2xl border transition-all bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-600">
+                        <span class="font-mono text-xs text-indigo-300 block mb-1">Type 0 • Unrestricted</span>
+                        <span class="font-bold text-sm sm:text-base block">Turing Machine</span>
+                        <span class="text-xs text-slate-400 font-mono">TM (Infinite Tape)</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Chomsky Detail Panel -->
+                <div id="chomsky-detail" class="bg-slate-950/60 rounded-2xl p-6 border border-slate-800">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- INTERACTIVE TOOL 2: MINI TURING MACHINE STEP & TAPE-SPACE COUNTER -->
+            <div id="simulasi" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-8 border border-emerald-500/30 shadow-2xl shadow-emerald-950/20">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Alat Interaktif 02</span>
+                        <h3 class="text-2xl font-bold text-white mt-0.5">Mini Turing Machine: Time &amp; Space Counter</h3>
+                        <p class="text-sm text-slate-400 mt-1">Amati secara langsung bagaimana <strong>Time Complexity</strong> (jumlah transisi) dan <strong>Space Complexity</strong> (jumlah sel tape) dihitung pada Turing Machine.</p>
+                    </div>
+
+                    <!-- Formal 7-Tuple Badge -->
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl px-4 py-3 font-mono text-xs text-slate-300">
+                        <span class="text-emerald-400 font-bold block mb-0.5">Definisi Formal 7-Tuple:</span>
+                        M = (Q, Σ, Γ, δ, q₀, B, F)
+                    </div>
+                </div>
+
+                <!-- Controls Bar -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mb-6 bg-slate-900/70 p-4 rounded-2xl border border-slate-800">
+                    <div class="lg:col-span-4">
+                        <label for="tm-mode" class="block text-xs font-mono text-slate-400 mb-1.5">Pilih Program Mesin:</label>
+                        <select id="tm-mode" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400">
+                            <option value="invert">Bitwise Inverter (0 ↔ 1) — O(n)</option>
+                            <option value="palindrome">Palindrome Checker — O(n²)</option>
+                        </select>
+                    </div>
+                    <div class="lg:col-span-4">
+                        <label for="tm-input" class="block text-xs font-mono text-slate-400 mb-1.5">Input String Biner (0 &amp; 1, maks 9):</label>
+                        <div class="flex gap-2">
+                            <input id="tm-input" type="text" value="0110" maxlength="9" placeholder="Contoh: 0110" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-cyan-300 focus:outline-none focus:border-emerald-400">
+                            <button id="tm-load-btn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700 transition-colors shrink-0">Muat</button>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-4 flex items-end gap-2">
+                        <button id="tm-play-btn" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-1.5">
+                            <span>▶</span> <span id="tm-play-text">Play</span>
+                        </button>
+                        <button id="tm-step-btn" class="py-2 px-3.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold text-sm transition-colors">
+                            Step
+                        </button>
+                        <button id="tm-reset-btn" class="py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-semibold text-sm transition-colors">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Tape Visualization -->
+                <div class="bg-slate-950/80 rounded-2xl p-5 border border-slate-800 mb-5 overflow-x-auto">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs font-mono text-slate-400">
+                        <span>Infinite Tape (B = Blank Symbol)</span>
+                        <span id="tm-status-badge" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">Siap Dijalankan</span>
+                    </div>
+                    <div id="tm-tape-container" class="flex items-center gap-2 py-3 w-max mx-auto">
+                        <!-- Tape cells rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Live Metrics & Transition Info -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+                        <span class="text-xs font-mono text-slate-400 block">Current State (q)</span>
+                        <span id="tm-state-display" class="text-xl font-mono font-bold text-indigo-400 mt-1 block">q0</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+                        <span class="text-xs font-mono text-slate-400 block">Time Steps (Transisi)</span>
+                        <span id="tm-steps-display" class="text-xl font-mono font-bold text-cyan-400 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+                        <span class="text-xs font-mono text-slate-400 block">Space Used (Sel Unik)</span>
+                        <span id="tm-space-display" class="text-xl font-mono font-bold text-emerald-400 mt-1 block">1</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+                        <span class="text-xs font-mono text-slate-400 block">Transisi Terakhir (δ)</span>
+                        <span id="tm-log-display" class="text-xs font-mono text-slate-200 mt-1.5 block leading-snug break-words">—</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: KELAS MASALAH (P, NP, NP-HARD, NP-COMPLETE)                -->
+
+        <section id="kelas-masalah" class="py-14 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 border border-purple-500/25 px-3 py-1 rounded-lg">Bagian 04</span>
+                <div class="h-px flex-1 bg-slate-800"></div>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Kelas Masalah: P, NP, NP-Hard &amp; NP-Complete</h2>
+            <p class="text-slate-300 max-w-3xl text-base sm:text-lg mb-8 leading-relaxed">
+                Bagaimana ilmuwan komputer mengelompokkan ribuan masalah algoritma berdasarkan tingkat kesulitannya? Klik area pada diagram di bawah ini untuk mengeksplorasi setiap kelas, atau ubah skenario <strong>P ≠ NP</strong> menjadi <strong>P = NP</strong>.
+            </p>
+
+            <!-- INTERACTIVE TOOL 3: INTERACTIVE EULER/VENN COMPLEXITY DIAGRAM -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-500/30 mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-semibold">Alat Interaktif 03</span>
+                        <h3 class="text-2xl font-bold text-white mt-0.5">Diagram Kelas Kompleksitas</h3>
+                    </div>
+
+                    <!-- Scenario Toggle Switch -->
+                    <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-700 self-start sm:self-auto">
+                        <button id="btn-p-neq-np" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold bg-indigo-500 text-white transition-all">
+                            Jika P ≠ NP (Konsensus)
+                        </button>
+                        <button id="btn-p-eq-np" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition-all">
+                            Jika P = NP (Hipotetis)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Interactive SVG Diagram -->
+                    <div class="lg:col-span-6 bg-slate-950/70 rounded-2xl p-4 border border-slate-800 flex flex-col items-center">
+                        <svg id="complexity-svg" viewBox="0 0 420 320" class="w-full max-w-md h-auto">
+                            <!-- NP-Hard Region -->
+                            <ellipse id="svg-nphard" class="venn-shape" cx="210" cy="105" rx="145" ry="88"
+                                fill="rgba(244, 63, 94, 0.16)" stroke="#f43f5e" stroke-width="2" data-class="nphard" />
+                            
+                            <!-- NP Region -->
+                            <ellipse id="svg-np" class="venn-shape" cx="210" cy="215" rx="145" ry="92"
+                                fill="rgba(129, 140, 248, 0.16)" stroke="#818cf8" stroke-width="2" data-class="np" />
+                            
+                            <!-- NP-Complete Intersection Highlight -->
+                            <ellipse id="svg-npc" class="venn-shape" cx="210" cy="158" rx="112" ry="33"
+                                fill="rgba(245, 158, 11, 0.28)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" data-class="npc" />
+
+                            <!-- P Region -->
+                            <ellipse id="svg-p" class="venn-shape" cx="210" cy="245" rx="75" ry="42"
+                                fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="2.5" data-class="p" />
+
+                            <!-- Labels -->
+                            <text id="lbl-nphard" class="venn-text font-mono font-bold text-sm" x="210" y="65" text-anchor="middle" fill="#fda4af">NP-Hard</text>
+                            <text id="lbl-npc" class="venn-text font-mono font-bold text-xs" x="210" y="162" text-anchor="middle" fill="#fcd34d">NP-Complete</text>
+                            <text id="lbl-np" class="venn-text font-mono font-bold text-sm" x="108" y="232" text-anchor="middle" fill="#a5b4fc">NP</text>
+                            <text id="lbl-p" class="venn-text font-mono font-bold text-base" x="210" y="250" text-anchor="middle" fill="#6ee7b7">P</text>
+                        </svg>
+                        <div class="flex flex-wrap items-center justify-center gap-2 mt-3" aria-label="Pilih Kelas Kompleksitas">
+                            <button type="button" data-class="p" class="class-select-btn px-2.5 py-1 rounded-lg text-xs font-mono border border-slate-700 text-emerald-400 hover:border-emerald-400/60 transition-colors">P</button>
+                            <button type="button" data-class="np" class="class-select-btn px-2.5 py-1 rounded-lg text-xs font-mono border border-slate-700 text-indigo-400 hover:border-indigo-400/60 transition-colors">NP</button>
+                            <button type="button" data-class="npc" class="class-select-btn px-2.5 py-1 rounded-lg text-xs font-mono border border-amber-400 bg-amber-500/20 text-amber-300 transition-colors">NP-Complete</button>
+                            <button type="button" data-class="nphard" class="class-select-btn px-2.5 py-1 rounded-lg text-xs font-mono border border-slate-700 text-rose-400 hover:border-rose-400/60 transition-colors">NP-Hard</button>
+                        </div>
+                        <p class="text-[11px] font-mono text-slate-400 mt-2 text-center">Klik area pada diagram atau tombol kelas di atas untuk melihat detail.</p>
+                    </div>
+
+                    <!-- Dynamic Info Panel -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div id="class-info-panel" class="bg-slate-900/90 rounded-2xl p-6 border border-slate-700/80 min-h-[260px]">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Cook-Levin & Millennium Prize Strip -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
+                                <span class="font-mono font-bold text-amber-300 block mb-1">Teorema Cook-Levin &amp; Reducibility</span>
+                                <p class="text-slate-400 leading-relaxed">Membuktikan <strong>SAT</strong> adalah masalah NP-Complete pertama. Jika <code class="text-slate-200">A ≤ₚ B</code> dan B bisa diselesaikan dalam P, maka A juga di P.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
+                                <span class="font-mono font-bold text-cyan-300 block mb-1">Hadiah $1 Juta (Millennium Prize)</span>
+                                <p class="text-slate-400 leading-relaxed">Membuktikan <strong>P ≠ NP</strong> memvalidasi keamanan enkripsi modern (RSA/AES). Jika <strong>P = NP</strong>, sistem kriptografi saat ini akan runtuh.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extra Strip: PSPACE & EXPTIME -->
+                <div class="mt-6 pt-5 border-t border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-950/50 border border-slate-800">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 shrink-0">PSPACE</span>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Masalah yang dapat diselesaikan dengan <strong>memori polinomial</strong> (meskipun waktunya mungkin eksponensial). Berhubungan erat dengan <em>Linear Bounded Automaton</em> (LBA).
+                        </p>
+                    </div>
+                    <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-950/50 border border-slate-800">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 shrink-0">EXPTIME</span>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Masalah yang membutuhkan <strong>waktu eksponensial</strong> <code class="font-mono text-rose-200">O(2^(nᵏ))</code>. Contoh klasik: menentukan langkah optimal pada permainan Catur atau Go di papan berukuran <code class="font-mono">n × n</code>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE TOOL 4: FINDING VS VERIFYING MINI PLAYGROUND (SUBSET SUM) -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">Alat Interaktif 04 • NP-Complete Challenge</span>
+                        <h3 class="text-2xl font-bold text-white mt-0.5">Finding vs. Verifying: Subset Sum Playground</h3>
+                        <p class="text-sm text-slate-400 mt-1">Rasakan sendiri mengapa <strong>mencari (Finding)</strong> solusi itu sulit, tetapi <strong>memverifikasi (Verifying)</strong> kandidat solusi hanya butuh waktu linear <code class="font-mono text-emerald-300">O(n)</code>.</p>
+                    </div>
+                    <button id="ss-new-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-mono font-semibold text-white border border-slate-700 transition-colors self-start md:self-auto">
+                        ↻ Buat Puzzle Baru
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="flex items-center justify-between gap-3 mb-3">
+                            <span class="text-xs font-mono text-slate-400">Pilih angka agar jumlahnya tepat sama dengan Target:</span>
+                            <div class="px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 font-mono text-sm whitespace-nowrap shrink-0">
+                                Target: <strong id="ss-target" class="text-amber-300 text-base">0</strong>
+                            </div>
+                        </div>
+
+                        <!-- Number Tiles -->
+                        <div id="ss-numbers" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 mb-5">
+                            <!-- Rendered by JS -->
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button id="ss-verify-btn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors">
+                                ✓ Verifikasi Solusi (O(n))
+                            </button>
+                            <button id="ss-hint-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-sm font-medium transition-colors">
+                                Tunjukkan Solusi
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-slate-950/70 rounded-2xl p-5 border border-slate-800 space-y-3">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-400">Jumlah Pilihan Anda:</span>
+                            <span id="ss-current-sum" class="font-mono font-bold text-xl text-cyan-400">0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400">Kombinasi Dicoba (Searching):</span>
+                            <span id="ss-attempts" class="text-amber-300 font-bold">0 kali</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-400">Total Ruang Pencarian (2ⁿ):</span>
+                            <span id="ss-space" class="text-rose-400 font-bold">64 kombinasi</span>
+                        </div>
+                        <div id="ss-feedback" class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            Klik beberapa angka di sebelah kiri, lalu tekan tombol <strong>Verifikasi Solusi (O(n))</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 5: KUIS SINGKAT INTERAKTIF                                    -->
+
+        <section id="kuis" class="py-14 scroll-mt-24">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1 rounded-lg">Bagian 05</span>
+                <div class="h-px flex-1 bg-slate-800"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">Kuis Singkat Interaktif</h2>
+                    <p class="text-slate-300 text-sm sm:text-base">Uji pemahaman Anda terhadap materi Computational Complexity &amp; FLTA (5 Pertanyaan).</p>
+                </div>
+                <div id="quiz-score-pill" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 font-mono text-sm text-cyan-300 self-start sm:self-auto">
+                    Skor: <span id="quiz-score">0</span> / 5
+                </div>
+            </div>
+
+            <div id="quiz-container" class="space-y-5">
+                <!-- Quiz cards rendered by JS -->
+            </div>
+
+            <div id="quiz-summary" class="hidden mt-6 glass-card rounded-2xl p-6 border border-emerald-500/40 text-center">
+                <h3 id="quiz-final-title" class="text-2xl font-bold text-white mb-2"></h3>
+                <p id="quiz-final-desc" class="text-sm text-slate-300 mb-4"></p>
+                <button id="quiz-reset-btn" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors">
+                    Ulangi Kuis
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER                                                                -->
+
+    <footer class="border-t border-slate-800/80 bg-slate-950/70 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                <div>
+                    <h4 class="font-bold text-white mb-2 font-mono">Proyek Mata Kuliah</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        <strong>Mata Kuliah:</strong> Teori Bahasa &amp; Automata (FLTA)<br>
+                        <strong>Topik:</strong> Computational Complexity
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2 font-mono">Identitas Mahasiswa</h4>
+                    <p class="text-slate-400 text-xs leading-relaxed">
+                        <strong>Nama:</strong> Marfin Jonathan Tanko Putra <br>
+                        <strong>NIM:</strong> D121251051 • <strong>Kelas:</strong> C
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2 font-mono">Referensi Materi</h4>
+                    <ul class="text-slate-400 text-xs space-y-1">
+                        <li>• Sipser, M. - <em>Introduction to the Theory of Computation</em></li>
+                        <li>• Materi Kelas: <em>Automata in Practice, Turing Machine, &amp; Advanced FLTA</em></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-800/60 text-center text-xs font-mono text-slate-500">
+                Dibuat dengan HTML5, Tailwind CSS &amp; Vanilla JavaScript • Interaktif &amp; Tanpa Build-Step
+            </div>
+        </div>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
